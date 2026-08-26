@@ -84,7 +84,12 @@
       "sig": "48 8B 05 ? ? ? ? 40 32 ED",
       "patternOffset": 3,
       "addressOffset": 4
-    }
+    },
+    "connectFunc": {},
+    "fixedUpdateFunc": {},
+    "modLateUpdate": {},
+    "pingMessageString": {},
+    "showModStamp": {}
   },
   "innerNetClient": {
     "base": [-1, 184, 0],

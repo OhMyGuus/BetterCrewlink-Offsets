@@ -84,7 +84,12 @@
       "sig": "A1 ? ? ? ? 8B 09",
       "patternOffset": 1,
       "addressOffset": 4
-    }
+    },
+    "connectFunc": {},
+    "fixedUpdateFunc": {},
+    "modLateUpdate": {},
+    "pingMessageString": {},
+    "showModStamp": {}
   },
   "innerNetClient": {
     "base": [-1, 92, 0],
