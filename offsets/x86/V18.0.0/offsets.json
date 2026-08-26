@@ -1,0 +1,172 @@
+{
+  "meetingHud": [-1, 92, 0],
+  "objectCachePtr": [8],
+  "meetingHudState": [136],
+  "allPlayersPtr": [-1, 92, 0, 16],
+  "allPlayers": [8],
+  "playerCount": [12],
+  "playerAddrPtr": 16,
+  "shipStatus": [-1, 92, 0],
+  "shipStatus_systems": [160],
+  "shipStatus_map": [256],
+  "shipstatus_allDoors": [148],
+  "door_doorId": 16,
+  "door_isOpen": 24,
+  "mushroomDoor_isOpen": 48,
+  "deconDoorUpperOpen": [16, 24],
+  "deconDoorLowerOpen": [20, 24],
+  "hqHudSystemType_CompletedConsoles": [12, 8],
+  "HudOverrideSystemType_isActive": [8],
+  "miniGame": [-1, 92, 0],
+  "planetSurveillanceMinigame_currentCamera": [136],
+  "planetSurveillanceMinigame_camarasCount": [116, 12],
+  "surveillanceMinigame_FilteredRoomsCount": [92, 12],
+  "lightRadius": [140, 16],
+  "palette": [-1, 92],
+  "palette_playercolor": [644],
+  "palette_shadowColor": [648],
+  "playerControl_GameOptions": [-1, 92, 20],
+  "gameoptionsData": [-1, 92, 24],
+  "gameOptions_MapId": [20],
+  "gameOptions_MaxPLayers": [12],
+  "serverManager_currentServer": [65535, 92, 4, 20, 8],
+  "connectFunc": 4095,
+  "showModStampFunc": 4095,
+  "modLateUpdateFunc": 255,
+  "fixedUpdateFunc": 4095,
+  "pingMessageString": 4095,
+  "broadcastVersion": 50663350,
+  "oldMeetingHud": false,
+  "disableWriting": true,
+  "newGameOptions": true,
+  "signatures": {
+    "meetingHud": {
+      "sig": "A1 ? ? ? ? 8B 40 5C 74 ? 57",
+      "patternOffset": 1,
+      "addressOffset": 4
+    },
+    "gameData": {
+      "sig": "8B 0D ? ? ? ? 47 8B DF",
+      "patternOffset": 2,
+      "addressOffset": 4
+    },
+    "shipStatus": {
+      "sig": "8B 1D ? ? ? ? 33 F6",
+      "patternOffset": 2,
+      "addressOffset": 4
+    },
+    "miniGame": {
+      "sig": "A1 ? ? ? ? FF 70 5C E8 ? ? ? ? 8B 7D 0C",
+      "patternOffset": 1,
+      "addressOffset": 4
+    },
+    "palette": {
+      "sig": "8B 0D ? ? ? ? 8A 5F 0C",
+      "patternOffset": 2,
+      "addressOffset": 4
+    },
+    "serverManager": {
+      "sig": "8B 0D ? ? ? ? 83 C4 04 8B 55 EC 8B 41 5C 8B 30",
+      "patternOffset": 2,
+      "addressOffset": 4
+    },
+    "gameOptionsManager": {
+      "sig": "8B 15 ? ? ? ? 57 8B 42 5C",
+      "patternOffset": 2,
+      "addressOffset": 4
+    },
+    "innerNetClient": {
+      "sig": "A1 ? ? ? ? F7 DE",
+      "patternOffset": 1,
+      "addressOffset": 4
+    },
+    "playerControl": {
+      "sig": "A1 ? ? ? ? 8B 09",
+      "patternOffset": 1,
+      "addressOffset": 4
+    }
+  },
+  "innerNetClient": {
+    "base": [-1, 92, 0],
+    "networkAddress": 20,
+    "networkPort": 24,
+    "gameMode": 40,
+    "gameId": 44,
+    "hostId": 48,
+    "clientId": 52,
+    "gameState": 100,
+    "onlineScene": 176,
+    "mainMenuScene": 180
+  },
+  "player": {
+    "isLocal": [60, 132],
+    "isDummy": [184],
+    "localX": [152, 44, 8, 124],
+    "localY": [152, 44, 8, 128],
+    "remoteX": [152, 44, 8, 124],
+    "remoteY": [152, 44, 8, 128],
+    "bufferLength": 92,
+    "offsets": [0, 0],
+    "inVent": [72],
+    "clientId": [32],
+    "currentOutfit": [68],
+    "roleTeam": [80],
+    "nameText": [60, 52, 132],
+    "outfit": {
+      "colorId": [8],
+      "hatId": [12],
+      "skinId": [20],
+      "visorId": [24],
+      "playerName": [32]
+    },
+    "struct": [
+      {
+        "type": "SKIP",
+        "skip": 40,
+        "name": "unused"
+      },
+      {
+        "type": "UINT",
+        "name": "id"
+      },
+      {
+        "type": "SKIP",
+        "skip": 20,
+        "name": "unused"
+      },
+      {
+        "type": "UINT",
+        "name": "outfitsPtr"
+      },
+      {
+        "type": "UINT",
+        "name": "playerLevel"
+      },
+      {
+        "type": "UINT",
+        "name": "disconnected"
+      },
+      {
+        "type": "UINT",
+        "name": "rolePtr"
+      },
+      {
+        "type": "UINT",
+        "name": "taskPtr"
+      },
+      {
+        "type": "BYTE",
+        "name": "dead"
+      },
+      {
+        "type": "SKIP",
+        "skip": 3,
+        "name": "unused"
+      },
+      {
+        "type": "UINT",
+        "name": "objectPtr"
+      }
+    ]
+  }
+}
