@@ -43,47 +43,47 @@
     "meetingHud": {
       "sig": "A1 ? ? ? ? 8B 40 5C 74 ? 57",
       "patternOffset": 1,
-      "addressOffset": 4
+      "addressOffset": 0
     },
     "gameData": {
       "sig": "8B 0D ? ? ? ? 47 8B DF",
       "patternOffset": 2,
-      "addressOffset": 4
+      "addressOffset": 0
     },
     "shipStatus": {
       "sig": "8B 1D ? ? ? ? 33 F6",
       "patternOffset": 2,
-      "addressOffset": 4
+      "addressOffset": 0
     },
     "miniGame": {
       "sig": "A1 ? ? ? ? FF 70 5C E8 ? ? ? ? 8B 7D 0C",
       "patternOffset": 1,
-      "addressOffset": 4
+      "addressOffset": 0
     },
     "palette": {
       "sig": "8B 0D ? ? ? ? 8A 5F 0C",
       "patternOffset": 2,
-      "addressOffset": 4
+      "addressOffset": 0
     },
     "serverManager": {
       "sig": "8B 0D ? ? ? ? 83 C4 04 8B 55 EC 8B 41 5C 8B 30",
       "patternOffset": 2,
-      "addressOffset": 4
+      "addressOffset": 0
     },
     "gameOptionsManager": {
       "sig": "8B 15 ? ? ? ? 57 8B 42 5C",
       "patternOffset": 2,
-      "addressOffset": 4
+      "addressOffset": 0
     },
     "innerNetClient": {
       "sig": "A1 ? ? ? ? F7 DE",
       "patternOffset": 1,
-      "addressOffset": 4
+      "addressOffset": 0
     },
     "playerControl": {
       "sig": "A1 ? ? ? ? 8B 09",
       "patternOffset": 1,
-      "addressOffset": 4
+      "addressOffset": 0
     },
     "connectFunc": {
       "sig": "E8 ? ? ? ? A1 ? ? ? ? 83 C4 0C 8B 40 5C 8B 00 85 C0 0F 84 ? ? ? ? 6A 00 50 E8 ? ? ? ? 89",
