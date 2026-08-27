@@ -26,7 +26,7 @@
   "palette_playercolor": [648],
   "palette_shadowColor": [656],
   "playerControl_GameOptions": [-1, 184, 40],
-  "gameoptionsData": [-1, 184, 48],
+  "gameoptionsData": [-1, 184, 0, 48],
   "gameOptions_MapId": [28],
   "gameOptions_MaxPLayers": [20],
   "serverManager_currentServer": [65535, 184, 8, 40, 16],
