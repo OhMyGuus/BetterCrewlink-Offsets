@@ -46,7 +46,7 @@
       "addressOffset": 4
     },
     "gameData": {
-      "sig": "48 8B 05 ? ? ? ? FF C5",
+      "sig": "48 8B 0D ? ? ? ? 48 8B D8 48 8B 91 B8 00 00 00 48 8B 0A 48 85 C9 74 ? 33 D2",
       "patternOffset": 3,
       "addressOffset": 4
     },
@@ -66,12 +66,12 @@
       "addressOffset": 4
     },
     "serverManager": {
-      "sig": "48 8B 0D ? ? ? ? 48 8B 89 ? ? ? ? 48 8B 7C 24 58",
+      "sig": "48 8B 05 ? ? ? ? 48 8B 80 B8 00 00 00 48 8B 0D ? ? ? ? 48 8B 38 E8 ? ? ? ? 4C 8B 05 ? ? ? ? 45 33 C9 48 8B D6 48 8B C8 48 8B D8 E8 ? ? ? ? 4C 8B 05 ? ? ? ? 48 8B D3 48 8B CF E8 ? ? ? ? 84 C0 0F 84",
       "patternOffset": 3,
       "addressOffset": 4
     },
     "gameOptionsManager": {
-      "sig": "4C 8B 05 ? ? ? ? C6 05 43 12 FE 02 01",
+      "sig": "48 8D 0D ? ? ? ? E8 ? ? ? ? C6 05 ? ? ? ? 01 48 8B 15 ? ? ? ? 48 89 5C 24 30 48 8B 82 B8 00 00 00",
       "patternOffset": 3,
       "addressOffset": 4
     },
