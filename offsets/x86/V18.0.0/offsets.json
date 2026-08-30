@@ -137,6 +137,8 @@
     "currentOutfit": [68],
     "roleTeam": [80],
     "nameText": [60, 52, 132],
+    "friendCode": [44],
+    "puid": [48],
     "outfit": {
       "colorId": [8],
       "hatId": [12],
