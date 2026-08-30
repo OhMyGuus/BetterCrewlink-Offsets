@@ -76,8 +76,8 @@
       "addressOffset": 0
     },
     "innerNetClient": {
-      "sig": "A1 ? ? ? ? F7 DE",
-      "patternOffset": 1,
+      "sig": "8B 0D ? ? ? ? 83 C4 0C 8B F8 8B 46 34 89 45 FC 8B 49 5C",
+      "patternOffset": 2,
       "addressOffset": 0
     },
     "playerControl": {
