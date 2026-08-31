@@ -157,8 +157,20 @@
         "name": "id"
       },
       {
+        "type": "UINT",
+        "name": "clientId"
+      },
+      {
+        "type": "UINT",
+        "name": "friendCode"
+      },
+      {
+        "type": "UINT",
+        "name": "puid"
+      },
+      {
         "type": "SKIP",
-        "skip": 20,
+        "skip": 8,
         "name": "unused"
       },
       {
