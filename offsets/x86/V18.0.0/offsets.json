@@ -81,8 +81,8 @@
       "addressOffset": 0
     },
     "playerControl": {
-      "sig": "A1 ? ? ? ? 8B 09",
-      "patternOffset": 1,
+      "sig": "8B 0D ? ? ? ? 8B F8 83 C4 0C",
+      "patternOffset": 2,
       "addressOffset": 0
     },
     "connectFunc": {
