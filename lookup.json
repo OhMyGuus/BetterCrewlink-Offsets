@@ -19,17 +19,17 @@
     "default": {
       "version": "V18.0.0",
       "file": "V18.0.0/offsets.json",
-      "offsetsVersion": 22
+      "offsetsVersion": 23
     },
     "50663350": {
       "version": "V18.0.0",
       "file": "V18.0.0/offsets.json",
-      "offsetsVersion": 22
+      "offsetsVersion": 23
     },
     "50656300": {
       "version": "V17.4.0",
       "file": "V17.4.0/offsets.json",
-      "offsetsVersion": 6
+      "offsetsVersion": 7
     },
     "50643450": {
       "version": "V17.1.0s",

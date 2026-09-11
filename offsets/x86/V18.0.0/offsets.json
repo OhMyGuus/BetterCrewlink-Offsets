@@ -15,7 +15,7 @@
   "mushroomDoor_isOpen": 48,
   "deconDoorUpperOpen": [16, 24],
   "deconDoorLowerOpen": [20, 24],
-  "hqHudSystemType_CompletedConsoles": [12, 8],
+  "hqHudSystemType_CompletedConsoles": [12, 16],
   "HudOverrideSystemType_isActive": [8],
   "miniGame": [-1, 92, 0],
   "planetSurveillanceMinigame_currentCamera": [136],
