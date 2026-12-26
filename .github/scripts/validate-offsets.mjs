@@ -73,6 +73,20 @@ function checkShape(actual, template, field) {
   }
 }
 
+const submergedFields = ['tabCount', 'selectedCam', 'lowerRecordingActive', 'upperRecordingActive'];
+const maxPathDepth = 32;
+const maxOffset = 0xffffffff;
+
+function checkSubmergedSurveillance(fields, file) {
+  if (fields === undefined) return;
+  for (const key of submergedFields) {
+    const path = fields?.[key];
+    assert(Array.isArray(path) && path.length && path.length <= maxPathDepth &&
+      path.every(part => Number.isSafeInteger(part) && part >= 0 && part <= maxOffset),
+      `Invalid submergedSurveillance.${key} in ${file}`);
+  }
+}
+
 function checkLookup(current, baseline, profiles) {
   checkShape(current.patterns, baseline.patterns, 'patterns');
   for (const key of Object.keys(baseline.versions)) {
@@ -128,7 +142,11 @@ export function validateOffsets(root, baseline) {
   for (const file of next.profiles) {
     const arch = file.split('/')[0];
     const template = old.profiles.has(file) ? file : `${arch}/${original.versions.default.file}`;
-    checkShape(read(root, 'offsets/' + file), read(baseline, 'offsets/' + template), file);
+    const profile = read(root, 'offsets/' + file);
+    const expected = read(baseline, 'offsets/' + template);
+    if (template !== file) delete expected.submergedSurveillance;
+    checkShape(profile, expected, file);
+    checkSubmergedSurveillance(profile.submergedSurveillance, file);
     if (!old.profiles.has(file)) {
       assert(next.groups.has(file.slice(0, file.lastIndexOf('/'))), `Missing group for ${file}`);
       assert(Object.values(lookup.versions).some(row => arch + '/' + row.file === file), `Unused profile: ${file}`);

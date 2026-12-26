@@ -73,6 +73,20 @@ for (const [label, name, change] of [
   });
 }
 
+test('requires complete resolved paths when a profile supplies Submerged camera data', t => {
+  const dir = fixture(t);
+  const file = join(dir, 'offsets/x64/V18.0.0/offsets.json');
+  const profile = JSON.parse(readFileSync(file, 'utf8'));
+  const fields = { tabCount: [1], selectedCam: [2], lowerRecordingActive: [3, 0], upperRecordingActive: [4, 0] };
+  const save = data => writeFileSync(file, JSON.stringify({ ...profile, submergedSurveillance: data }));
+  save(fields);
+  validateOffsets(dir, root);
+  for (const invalid of [null, {}, ...[[], [-1], [1.5], [2 ** 32], Array(33).fill(0)].map(tabCount => ({ ...fields, tabCount }))]) {
+    save(invalid);
+    assert.throws(() => validateOffsets(dir, root), /submergedSurveillance/);
+  }
+});
+
 test('refuses unrelated files in the artifact', t => {
   const dir = fixture(t);
   writeFileSync(join(dir, 'config.json'), '{}');
