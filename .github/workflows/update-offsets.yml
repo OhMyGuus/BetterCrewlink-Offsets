@@ -2,98 +2,121 @@
 name: Update offsets
 
 on:
-#  push:
-#    branches: [ "main" ]
-#  pull_request:
-#    branches: [ "main" ]
   workflow_dispatch:
   schedule:
-    # * is a special character in YAML so you have to quote this string
-    - cron:  '0 * * * *'
+    - cron: '0 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-offsets
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: pwsh
 
 jobs:
-  build:
-    environment: main
+  generate:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: windows-latest
+    environment: main
+    timeout-minutes: 55
     steps:
-     # - uses: actions/checkout@v3
-      - uses: robinraju/release-downloader@v1.4
-        with: 
-          repository: "OhMyGuus/BetterCrewlink-Offsets-Generator"
-          latest: true
-          fileName: "release.zip"
-        
-      - name: Extract some files
-        run: 7z x release.zip -o"offset-generator"
-        
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          repository: 'OhMyGuus/AmongUs-FilesX64'
-          path: 'offset-generator/WindowsVersionFiles'
-          # Default: ${{ github.token }}
-          token: '${{ secrets.GH_TOKEN }}'
-          
-      - name: Cache game files
-        uses: actions/cache@v2
-        with:
-          path: |
-            offset-generator/working/
-          key: ${{ runner.os }}-${{ secrets.CACHE_VERSION }}
+          persist-credentials: false
 
-      - name: List files
-        shell: bash
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Test inventory validation
+        run: node --test .github/scripts/validate-offsets.test.mjs
+
+      - name: Verify and unpack the generator
         run: |
-          cd offset-generator
-          ls -laR
+          $archive = Join-Path $env:RUNNER_TEMP 'release.zip'
+          $url = 'https://github.com/OhMyGuus/BetterCrewlink-Offsets-Generator/releases/download/Release_2022.12.10_21-12/release.zip'
+          Invoke-WebRequest -Uri $url -OutFile $archive
+          $expected = '640AEA9D589F269F598FE4D403107AF706DDC9E9052662DB82DDA3507BA87943'
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $expected) {
+            throw 'Unexpected generator checksum'
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $env:RUNNER_TEMP 'generator')
 
-      - name: Run generator
-        shell: bash
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: OhMyGuus/AmongUs-FilesX64
+          path: WindowsVersionFiles
+          token: ${{ secrets.GH_TOKEN }}
+          persist-credentials: false
+
+      - name: Generate offsets
+        env:
+          STEAM_PASSWORD: ${{ secrets.STEAM_PASSWORD }}
+          STEAM_COOKIE: ${{ secrets.STEAM_COOKIE }}
+          PROXY_HOST: ${{ secrets.PROXY_HOST }}
+          PROXY_USERNAME: ${{ secrets.PROXY_USERNAME }}
+          PROXY_PASSWORD: ${{ secrets.PROXY_PASSWORD }}
+          DOTNET_ROLL_FORWARD: Major
         run: |
-          cd offset-generator
-          rm -rf working/output
-          dotnet ./BCL-OffsetGenerator.dll --steamenabled true --steamusername "BetterCrewlink" --steampassword "${{secrets.STEAM_PASSWORD}}" -- --localpath "WindowsVersionFiles/" --localenabled true --steamdbcookie "${{secrets.STEAM_COOKIE}}" --proxy_host "${{secrets.PROXY_HOST}}" --proxy_username "${{secrets.PROXY_USERNAME}}" --proxy_password "${{secrets.PROXY_PASSWORD}}"
-        
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v3
-        with:
-          name: Build output
-          path: offset-generator/working/output
+          ./.github/scripts/run-generator.ps1 -Directory (Join-Path $env:RUNNER_TEMP 'generator') -Source (Resolve-Path WindowsVersionFiles).Path
 
-      - uses: actions/checkout@v3
-        with:
-          repository: 'OhMyGuus/BetterCrewlink-Offsets'
-          path: 'BetterCrewlink-Offsets'
-          #token: '${{ secrets.GH_TOKEN }}'
-          #ref: update_bot
+      - name: Validate output before transfer
+        run: node .github/scripts/validate-offsets.mjs "$env:RUNNER_TEMP/generator/working/output" .
 
-      - name: Move files
-        shell: bash
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: validated-offsets
+          path: ${{ runner.temp }}/generator/working/output
+          if-no-files-found: error
+          retention-days: 1
+
+  propose:
+    needs: generate
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: validated-offsets
+          path: ${{ runner.temp }}/validated-offsets
+          digest-mismatch: error
+
+      - name: Verify downloaded inventory
+        run: node .github/scripts/validate-offsets.mjs "$env:RUNNER_TEMP/validated-offsets" .
+
+      - name: Apply validated files
         run: |
-          rm -rf BetterCrewlink-Offsets/offsets
-          cp -r offset-generator/working/output/* BetterCrewlink-Offsets/
+          $output = Join-Path $env:RUNNER_TEMP 'validated-offsets'
+          foreach ($item in 'manifest.json', 'lookup.json', 'offsets') {
+            Copy-Item -LiteralPath (Join-Path $output $item) -Destination . -Recurse -Force
+          }
 
-      # Push and commit 
-#      - name: Git commit & push
-#        run: |
-#            cd BetterCrewlink-Offsets
-#            git config user.name 'github-actions[bot]'
-#            git config user.email 'github-actions[bot]@users.noreply.github.com'
-#            git add . 
-#            git diff --quiet && git diff --staged --quiet && echo "No changes detected"  || echo "changes detected committing.." && git commit -am 'Updated offsets' && echo "COMMITED=1" >> $GITHUB_ENV
-#            git push
-          
-      - name: Create PR..
-        #if:  env.COMMITED == 1
-        uses: peter-evans/create-pull-request@v4
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03
         with:
-            path: "BetterCrewlink-Offsets/"
-            base: "main"
-            title: "Updated offsets"
-            body: "Automaticly updated offsets using Github Actions. \r\n Check the changes before merge"
-            #token: '${{ secrets.GH_TOKEN }}'
-            branch: update_bot
-            branch-suffix: 'short-commit-hash'
-            commit-message: "Updated offsets"
-            assignees: "OhMyGuus"
-            reviewers: "OhMyGuus"
+          base: ${{ github.event.repository.default_branch }}
+          branch: update_bot
+          title: Updated offsets
+          body: Review the validated offset changes before merging.
+          commit-message: Updated offsets
+          add-paths: |
+            manifest.json
+            lookup.json
+            offsets/
 
